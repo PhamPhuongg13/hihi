@@ -1,52 +1,33 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
-const indexHtml = await readFile("index.html", "utf8");
-const mainJs = await readFile("main.js", "utf8");
 const hostingJson = await readFile(".openai/hosting.json", "utf8");
 
 await mkdir("dist/server", { recursive: true });
+await mkdir("dist/public", { recursive: true });
 await mkdir("dist/.openai", { recursive: true });
 
 await writeFile("dist/.openai/hosting.json", hostingJson);
+await copyFile("index.html", "dist/public/index.html");
+await copyFile("main.js", "dist/public/main.js");
 await writeFile(
   "dist/server/index.js",
-  `const files = {
-  "/": {
-    type: "text/html; charset=utf-8",
-    body: ${JSON.stringify(indexHtml)},
-  },
-  "/index.html": {
-    type: "text/html; charset=utf-8",
-    body: ${JSON.stringify(indexHtml)},
-  },
-  "/main.js": {
-    type: "text/javascript; charset=utf-8",
-    body: ${JSON.stringify(mainJs)},
+  `export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/") {
+      url.pathname = "/index.html";
+      request = new Request(url, request);
+    }
+
+    if (env && env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("VeriAir Dashboard is deployed, but static assets are not available.", {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
   },
 };
-
-function getFile(pathname) {
-  return files[pathname] || files["/"];
-}
-
-export default async function handler(request, response) {
-  const requestUrl = request.url || "/";
-  const pathname = requestUrl.startsWith("http")
-    ? new URL(requestUrl).pathname
-    : new URL(requestUrl, "https://veriair.local").pathname;
-  const file = getFile(pathname);
-  const headers = {
-    "content-type": file.type,
-    "cache-control": "public, max-age=60",
-  };
-
-  if (response && typeof response.writeHead === "function") {
-    response.writeHead(200, headers);
-    response.end(file.body);
-    return;
-  }
-
-  return new Response(file.body, { headers });
-}
 `,
 );
