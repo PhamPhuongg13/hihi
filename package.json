@@ -1,9 +1,7 @@
 {
   "scripts": {
-    "build": "vite build"
+    "build": "node build.mjs"
   },
-  "dependencies": {
-    "vite": "latest"
-  },
+  "dependencies": {},
   "devDependencies": {}
 }
