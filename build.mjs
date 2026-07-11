@@ -25,16 +25,28 @@ await writeFile(
   },
 };
 
-export async function fetch(request) {
-  const url = new URL(request.url);
-  const file = files[url.pathname] || files["/"];
+function getFile(pathname) {
+  return files[pathname] || files["/"];
+}
 
-  return new Response(file.body, {
-    headers: {
-      "content-type": file.type,
-      "cache-control": "public, max-age=60",
-    },
-  });
+export default async function handler(request, response) {
+  const requestUrl = request.url || "/";
+  const pathname = requestUrl.startsWith("http")
+    ? new URL(requestUrl).pathname
+    : new URL(requestUrl, "https://veriair.local").pathname;
+  const file = getFile(pathname);
+  const headers = {
+    "content-type": file.type,
+    "cache-control": "public, max-age=60",
+  };
+
+  if (response && typeof response.writeHead === "function") {
+    response.writeHead(200, headers);
+    response.end(file.body);
+    return;
+  }
+
+  return new Response(file.body, { headers });
 }
 `,
 );
