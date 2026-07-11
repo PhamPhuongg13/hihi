@@ -25,7 +25,7 @@ await writeFile(
   },
 };
 
-export default {
+module.exports = {
   async fetch(request) {
     const url = new URL(request.url);
     const file = files[url.pathname] || files["/"];
