@@ -3,10 +3,15 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 const hostingJson = await readFile(".openai/hosting.json", "utf8");
 
 await mkdir("dist/server", { recursive: true });
+await mkdir("dist/client", { recursive: true });
 await mkdir("dist/public", { recursive: true });
 await mkdir("dist/.openai", { recursive: true });
 
 await writeFile("dist/.openai/hosting.json", hostingJson);
+await copyFile("index.html", "dist/index.html");
+await copyFile("main.js", "dist/main.js");
+await copyFile("index.html", "dist/client/index.html");
+await copyFile("main.js", "dist/client/main.js");
 await copyFile("index.html", "dist/public/index.html");
 await copyFile("main.js", "dist/public/main.js");
 await writeFile(
