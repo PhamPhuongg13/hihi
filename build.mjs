@@ -25,18 +25,16 @@ await writeFile(
   },
 };
 
-module.exports = {
-  async fetch(request) {
-    const url = new URL(request.url);
-    const file = files[url.pathname] || files["/"];
+export async function fetch(request) {
+  const url = new URL(request.url);
+  const file = files[url.pathname] || files["/"];
 
-    return new Response(file.body, {
-      headers: {
-        "content-type": file.type,
-        "cache-control": "public, max-age=60",
-      },
-    });
-  },
-};
+  return new Response(file.body, {
+    headers: {
+      "content-type": file.type,
+      "cache-control": "public, max-age=60",
+    },
+  });
+}
 `,
 );
