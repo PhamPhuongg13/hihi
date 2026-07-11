@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+firmware = ".pio/build/esp32dev/firmware.bin"
+elf = ".pio/build/esp32dev/firmware.elf"
+
+# Optional: expose simulated Serial over TCP port 4000.
+# Useful if you later want another local app to read sensor lines.
+rfc2217ServerPort = 4000

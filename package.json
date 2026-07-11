@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "start": "node wokwi_bridge.js"
   },
   "dependencies": {},
   "devDependencies": {}

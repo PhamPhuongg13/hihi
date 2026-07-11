@@ -1,0 +1,7 @@
+DiemCA/.node/
+node_modules/
+.node/
+dist/
+.pio/
+veriair-esp32/.pio/
+.DS_Store

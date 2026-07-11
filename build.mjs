@@ -10,10 +10,13 @@ await mkdir("dist/.openai", { recursive: true });
 await writeFile("dist/.openai/hosting.json", hostingJson);
 await copyFile("index.html", "dist/index.html");
 await copyFile("main.js", "dist/main.js");
+await copyFile("styles.css", "dist/styles.css");
 await copyFile("index.html", "dist/client/index.html");
 await copyFile("main.js", "dist/client/main.js");
+await copyFile("styles.css", "dist/client/styles.css");
 await copyFile("index.html", "dist/public/index.html");
 await copyFile("main.js", "dist/public/main.js");
+await copyFile("styles.css", "dist/public/styles.css");
 await writeFile(
   "dist/server/index.js",
   `export default {

@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tra cứu điểm tuyển sinh HVANND</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7f2;
+        --panel: #ffffff;
+        --text: #172018;
+        --muted: #627066;
+        --line: #dbe4dc;
+        --primary: #246b3b;
+        --primary-dark: #174e2a;
+        --accent: #b8860b;
+        --danger: #c53030;
+        --shadow: 0 20px 54px rgba(23, 32, 24, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          linear-gradient(135deg, rgba(36, 107, 59, 0.12), transparent 34rem),
+          linear-gradient(180deg, #f8faf7 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 34px 0;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .top p {
+        max-width: 680px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 18px;
+      }
+
+      .panel,
+      .side-panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .side-panel {
+        padding: 18px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: #26352a;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--text);
+        padding: 0 12px;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(36, 107, 59, 0.12);
+      }
+
+      .captcha-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 180px) 44px;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .captcha {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .captcha img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--text);
+        padding: 0 15px;
+        font-weight: 850;
+        text-decoration: none;
+      }
+
+      .btn.primary {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn.primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn.icon {
+        width: 44px;
+        padding: 0;
+      }
+
+      .btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .notice {
+        display: none;
+        margin-top: 16px;
+        border: 1px solid #f1d38a;
+        border-radius: 8px;
+        background: #fff8e6;
+        color: #5e4304;
+        padding: 12px 14px;
+        line-height: 1.5;
+      }
+
+      .notice.show {
+        display: block;
+      }
+
+      .result {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+
+      .result h2,
+      .side-panel h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .empty {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 12px;
+        text-align: left;
+      }
+
+      th {
+        color: #425248;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .history {
+        display: grid;
+        gap: 10px;
+      }
+
+      .history button {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 12px;
+        text-align: left;
+      }
+
+      .history strong,
+      .history span {
+        display: block;
+      }
+
+      .history span {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .official-fallback {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 16px;
+      }
+
+      .official-fallback p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 860px) {
+        .top {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .grid,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="top">
+        <div>
+          <p class="eyebrow">Học viện An ninh nhân dân</p>
+          <h1>Tra cứu điểm tuyển sinh</h1>
+          <p>
+            Tool gọi endpoint chính thức của hvannd.edu.vn. Nếu trình duyệt chặn CORS hoặc
+            phiên captcha hết hạn, dùng nút mở trang gốc để tra cứu trực tiếp.
+          </p>
+        </div>
+        <a class="btn" href="https://hvannd.edu.vn/tra-cuu-diem-tuyen-sinh" target="_blank" rel="noreferrer">
+          Mở trang gốc
+        </a>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <form id="lookupForm">
+            <div class="form-grid">
+              <label>
+                Năm thi
+                <select id="year" required>
+                  <option value="">Đang tải năm thi...</option>
+                </select>
+              </label>
+              <label>
+                Kỳ thi
+                <select id="exam" required disabled>
+                  <option value="">Chọn năm thi trước</option>
+                </select>
+              </label>
+              <label>
+                Số báo danh
+                <input id="sbd" inputmode="numeric" maxlength="50" autocomplete="off" placeholder="Nhập số báo danh" required />
+              </label>
+              <label>
+                Số CCCD/CMND
+                <input id="cccd" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="Nhập CCCD/CMND" required />
+              </label>
+              <label>
+                Mã bảo vệ
+                <input id="captcha" autocomplete="off" placeholder="Nhập mã captcha" required />
+              </label>
+              <label>
+                Captcha
+                <div class="captcha-row">
+                  <div class="captcha"><img id="captchaImg" alt="Captcha" /></div>
+                  <button class="btn icon" id="refreshCaptcha" type="button" title="Tải captcha mới" aria-label="Tải captcha mới">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 12a9 9 0 0 1-15.2 6.5" />
+                      <path d="M3 12A9 9 0 0 1 18.2 5.5" />
+                      <path d="M18 2v4h-4" />
+                      <path d="M6 22v-4h4" />
+                    </svg>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" type="submit" id="submitBtn">Tra cứu</button>
+              <button class="btn" type="button" id="saveBtn">Lưu thông tin</button>
+              <button class="btn" type="button" id="clearBtn">Xóa form</button>
+            </div>
+          </form>
+
+          <div class="notice" id="notice"></div>
+
+          <section class="result">
+            <h2>Kết quả</h2>
+            <div id="resultBox">
+              <p class="empty">Nhập thông tin, captcha rồi bấm Tra cứu.</p>
+            </div>
+          </section>
+
+          <section class="official-fallback" aria-label="Trang tra cứu chính thức">
+            <p>
+              Website chính thức không cho nhúng trực tiếp vào trang khác. Nếu cần đối chiếu,
+              hãy mở trang gốc ở tab mới.
+            </p>
+            <a class="btn" href="https://hvannd.edu.vn/tra-cuu-diem-tuyen-sinh" target="_blank" rel="noreferrer">
+              Mở trang gốc
+            </a>
+          </section>
+        </article>
+
+        <aside class="side-panel">
+          <h2>Thông tin đã lưu</h2>
+          <div class="history" id="history"></div>
+          <p class="small">
+            Dữ liệu chỉ lưu trong trình duyệt của máy này bằng localStorage, không gửi đi nơi khác
+            cho tới khi bạn bấm Tra cứu.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const useLocalProxy = location.protocol.startsWith("http") && location.hostname === "localhost";
+      const API = {
+        years: useLocalProxy ? "/api/years" : "https://hvannd.edu.vn/tra-cuu-diem/years",
+        exams: useLocalProxy ? "/api/exams" : "https://hvannd.edu.vn/tra-cuu-diem/exams-by-year",
+        lookup: useLocalProxy ? "/api/lookup" : "https://hvannd.edu.vn/tra-cuu-diem/lookup",
+        captcha: useLocalProxy ? "/api/captcha" : "https://hvannd.edu.vn/tra-cuu-diem/captcha",
+        official: "https://hvannd.edu.vn/tra-cuu-diem-tuyen-sinh",
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        year: $("year"),
+        exam: $("exam"),
+        sbd: $("sbd"),
+        cccd: $("cccd"),
+        captcha: $("captcha"),
+        captchaImg: $("captchaImg"),
+        form: $("lookupForm"),
+        notice: $("notice"),
+        resultBox: $("resultBox"),
+        history: $("history"),
+        submitBtn: $("submitBtn"),
+      };
+
+      function showNotice(message, type = "warn") {
+        els.notice.textContent = message;
+        els.notice.classList.add("show");
+        els.notice.style.borderColor = type === "error" ? "#f1a3a3" : "#f1d38a";
+        els.notice.style.background = type === "error" ? "#fff1f1" : "#fff8e6";
+        els.notice.style.color = type === "error" ? "#762222" : "#5e4304";
+      }
+
+      function hideNotice() {
+        els.notice.classList.remove("show");
+      }
+
+      async function requestJson(url, options = {}) {
+        const response = await fetch(url, {
+          credentials: "include",
+          headers: {
+            Accept: "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            ...(options.headers || {}),
+          },
+          ...options,
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        return response.json();
+      }
+
+      function normalizeList(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (Array.isArray(payload?.data)) return payload.data;
+        if (Array.isArray(payload?.years)) return payload.years;
+        if (Array.isArray(payload?.exams)) return payload.exams;
+        return [];
+      }
+
+      function getValue(item) {
+        return item?.id ?? item?.value ?? item?.year ?? item;
+      }
+
+      function getLabel(item) {
+        return item?.name ?? item?.title ?? item?.label ?? item?.year ?? item;
+      }
+
+      function setOptions(select, placeholder, items) {
+        select.innerHTML = "";
+        select.append(new Option(placeholder, ""));
+        items.forEach((item) => select.append(new Option(getLabel(item), getValue(item))));
+      }
+
+      async function loadYears() {
+        try {
+          const payload = await requestJson(API.years);
+          const years = normalizeList(payload);
+          setOptions(els.year, "-- Chọn năm thi --", years);
+          hideNotice();
+        } catch (error) {
+          setOptions(els.year, "-- Không tải được năm thi --", []);
+          showNotice(
+            "Trình duyệt có thể đang chặn gọi API từ file local. Hãy chạy bằng ./run.sh hoặc bấm Mở trang gốc.",
+            "error",
+          );
+        }
+      }
+
+      async function loadExams(year) {
+        els.exam.disabled = true;
+        setOptions(els.exam, "Đang tải kỳ thi...", []);
+        if (!year) {
+          setOptions(els.exam, "Chọn năm thi trước", []);
+          return;
+        }
+
+        try {
+          const url = `${API.exams}?year=${encodeURIComponent(year)}`;
+          const payload = await requestJson(url);
+          const exams = normalizeList(payload);
+          setOptions(els.exam, "-- Chọn kỳ thi --", exams);
+          els.exam.disabled = false;
+        } catch (error) {
+          setOptions(els.exam, "-- Không tải được kỳ thi --", []);
+          showNotice("Không tải được kỳ thi từ website chính thức. Hãy thử mở trang gốc.", "error");
+        }
+      }
+
+      function refreshCaptcha() {
+        els.captcha.value = "";
+        els.captchaImg.src = `${API.captcha}?t=${Date.now()}`;
+      }
+
+      function saveProfile() {
+        const item = {
+          year: els.year.value,
+          exam: els.exam.value,
+          examText: els.exam.options[els.exam.selectedIndex]?.text || "",
+          sbd: els.sbd.value.trim(),
+          cccd: els.cccd.value.trim(),
+          at: new Date().toISOString(),
+        };
+
+        if (!item.sbd && !item.cccd) {
+          showNotice("Nhập SBD hoặc CCCD trước khi lưu.", "error");
+          return;
+        }
+
+        const list = getProfiles().filter((profile) => profile.sbd !== item.sbd || profile.cccd !== item.cccd);
+        list.unshift(item);
+        localStorage.setItem("hvannd-score-profiles", JSON.stringify(list.slice(0, 8)));
+        renderProfiles();
+        showNotice("Đã lưu thông tin trên trình duyệt này.");
+      }
+
+      function getProfiles() {
+        try {
+          return JSON.parse(localStorage.getItem("hvannd-score-profiles") || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function renderProfiles() {
+        const profiles = getProfiles();
+        els.history.innerHTML = "";
+
+        if (!profiles.length) {
+          els.history.innerHTML = '<p class="empty">Chưa có thông tin nào được lưu.</p>';
+          return;
+        }
+
+        profiles.forEach((profile) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.innerHTML = `<strong>${profile.sbd || "Chưa có SBD"}</strong><span>${profile.cccd || "Chưa có CCCD"}${profile.examText ? " - " + profile.examText : ""}</span>`;
+          button.addEventListener("click", async () => {
+            els.sbd.value = profile.sbd || "";
+            els.cccd.value = profile.cccd || "";
+            els.year.value = profile.year || "";
+            await loadExams(profile.year);
+            els.exam.value = profile.exam || "";
+          });
+          els.history.append(button);
+        });
+      }
+
+      function renderResult(payload) {
+        const data = payload?.data ?? payload;
+        const scores = data?.scores ?? data?.diem ?? data?.results ?? data?.subjects ?? [];
+        const candidate = data?.candidate ?? data?.thi_sinh ?? data?.student ?? {};
+
+        if (!payload || payload.success === false || payload.status === false) {
+          els.resultBox.innerHTML = '<p class="empty">Không tìm thấy kết quả phù hợp hoặc captcha chưa đúng.</p>';
+          return;
+        }
+
+        const rows = Array.isArray(scores)
+          ? scores
+              .map((score, index) => {
+                const subject = score?.subject ?? score?.mon_thi ?? score?.name ?? score?.mon ?? `Môn ${index + 1}`;
+                const point = score?.score ?? score?.diem ?? score?.point ?? "";
+                return `<tr><td>${index + 1}</td><td>${subject}</td><td><strong>${point}</strong></td></tr>`;
+              })
+              .join("")
+          : "";
+
+        const total = data?.total ?? data?.tong_diem ?? data?.tongDiem;
+        const priority = data?.priority ?? data?.diem_uu_tien ?? data?.diemUuTien;
+
+        els.resultBox.innerHTML = `
+          <table>
+            <tbody>
+              <tr><th>Thí sinh</th><td>${candidate?.name ?? candidate?.ho_ten ?? data?.name ?? "Không có dữ liệu"}</td></tr>
+              <tr><th>Số báo danh</th><td>${candidate?.sbd ?? data?.so_bao_danh ?? els.sbd.value}</td></tr>
+              ${priority != null ? `<tr><th>Điểm ưu tiên</th><td>${priority}</td></tr>` : ""}
+              ${total != null ? `<tr><th>Tổng điểm</th><td><strong>${total}</strong></td></tr>` : ""}
+            </tbody>
+          </table>
+          ${
+            rows
+              ? `<table style="margin-top:14px"><thead><tr><th>STT</th><th>Môn thi</th><th>Điểm</th></tr></thead><tbody>${rows}</tbody></table>`
+              : ""
+          }
+        `;
+      }
+
+      async function lookup(event) {
+        event.preventDefault();
+        hideNotice();
+        els.submitBtn.disabled = true;
+        els.submitBtn.textContent = "Đang tra cứu...";
+
+        const body = new URLSearchParams({
+          year: els.year.value,
+          exam_id: els.exam.value,
+          so_bao_danh: els.sbd.value.trim(),
+          cccd: els.cccd.value.trim(),
+          captcha: els.captcha.value.trim(),
+        });
+
+        try {
+          const payload = await requestJson(API.lookup, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body,
+          });
+          renderResult(payload);
+          saveProfile();
+          refreshCaptcha();
+        } catch (error) {
+          showNotice(
+            "Không gọi được API tra cứu. Hãy chạy bằng ./run.sh hoặc bấm Mở trang gốc để nhập captcha trực tiếp.",
+            "error",
+          );
+        } finally {
+          els.submitBtn.disabled = false;
+          els.submitBtn.textContent = "Tra cứu";
+        }
+      }
+
+      $("refreshCaptcha").addEventListener("click", refreshCaptcha);
+      $("saveBtn").addEventListener("click", saveProfile);
+      $("clearBtn").addEventListener("click", () => {
+        els.form.reset();
+        els.exam.disabled = true;
+        setOptions(els.exam, "Chọn năm thi trước", []);
+        refreshCaptcha();
+        hideNotice();
+      });
+      els.year.addEventListener("change", () => loadExams(els.year.value));
+      els.form.addEventListener("submit", lookup);
+
+      renderProfiles();
+      refreshCaptcha();
+      loadYears();
+    </script>
+  </body>
+</html>

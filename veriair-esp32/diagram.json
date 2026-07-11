@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "author": "VeriAir",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -76.5,
+      "left": 214.6,
+      "attrs": {
+        "temperature": "31",
+        "humidity": "68"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pm",
+      "top": 177.1,
+      "left": 210.6,
+      "attrs": {
+        "value": "35"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "co2",
+      "top": 177.1,
+      "left": 344.6,
+      "attrs": {
+        "value": "45"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:3V3", "dht:VCC", "red", ["h70", "v-80"]],
+    ["esp:GND.1", "dht:GND", "black", ["h92", "v-70"]],
+    ["esp:D15", "dht:SDA", "green", ["h54", "v-48"]],
+
+    ["esp:3V3", "pm:VCC", "red", ["h52", "v110"]],
+    ["esp:GND.2", "pm:GND", "black", ["h72", "v100"]],
+    ["esp:D34", "pm:SIG", "orange", ["h36", "v132"]],
+
+    ["esp:3V3", "co2:VCC", "red", ["h180", "v110"]],
+    ["esp:GND.2", "co2:GND", "black", ["h196", "v100"]],
+    ["esp:D35", "co2:SIG", "blue", ["h160", "v132"]]
+  ],
+  "dependencies": {}
+}
